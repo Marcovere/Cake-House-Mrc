@@ -10,18 +10,15 @@ def configure_api_key(api_key):
     """
     genai.configure(api_key=api_key)
 
-def generate_script(topic):
+def generate_quote():
     """
-    Generates a video script for a given topic.
-
-    Args:
-        topic (str): The topic to generate the script for.
+    Generates a short motivational quote.
 
     Returns:
-        str: The generated script.
+        str: The generated quote.
     """
     model = genai.GenerativeModel('gemini-1.5-flash')
-    prompt = f"Create a short, engaging video script about the following trending topic: {topic}"
+    prompt = "Create one short, original, positive, and emotionally uplifting motivational or inspirational quote. The quote should be about success, perseverance, peace, faith, self-confidence, hard work, or mindset."
     response = model.generate_content(prompt)
     return response.text
 
@@ -33,5 +30,5 @@ if __name__ == '__main__':
         raise ValueError("The GOOGLE_API_KEY environment variable is not set.")
 
     configure_api_key(api_key)
-    script = generate_script("Google's new AI model")
-    print(script)
+    quote = generate_quote()
+    print(quote)

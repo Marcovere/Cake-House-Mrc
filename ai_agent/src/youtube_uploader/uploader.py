@@ -31,7 +31,7 @@ def get_authenticated_service():
 
     return build(API_SERVICE_NAME, API_VERSION, credentials=credentials)
 
-def upload_video(youtube, file, title, description, category_id):
+def upload_video(youtube, file, title, description, category_id, tags):
     """
     Uploads a video to YouTube.
 
@@ -41,16 +41,17 @@ def upload_video(youtube, file, title, description, category_id):
         title (str): The title of the video.
         description (str): The description of the video.
         category_id (str): The category ID of the video.
+        tags (list of str): A list of tags for the video.
     """
     body = {
         "snippet": {
             "title": title,
             "description": description,
-            "tags": ["AI", "news", "trending"],
+            "tags": tags,
             "categoryId": category_id
         },
         "status": {
-            "privacyStatus": "private"
+            "privacyStatus": "public"
         }
     }
 
